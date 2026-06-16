@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michael Stalin Rafael — Desarrollador de Software</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    --bg: #08080A;
+    --bg2: #0C0C10;
+    --bg3: #111116;
+    --surface: #16161D;
+    --accent: #A78BFA;
+    --accent-dim: rgba(167,139,250,0.12);
+    --accent-border: rgba(167,139,250,0.25);
+    --text: #E8E6E1;
+    --text-dim: #8A8780;
+    --text-muted: #5A5854;
+    --white: #FAFAF8;
+    --card: #111116;
+    --border: rgba(255,255,255,0.06);
+    --radius: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Noise overlay ── */
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 56px;
+    background: rgba(8,8,10,0.7);
+    backdrop-filter: blur(24px) saturate(1.2);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s;
+  }
+  nav.scrolled { padding: 14px 56px; }
+  .nav-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+  }
+  .nav-links { display: flex; align-items: center; gap: 36px; }
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-dim);
+    letter-spacing: 0.04em;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-gh {
+    padding: 8px 18px;
+    border: 1px solid var(--accent-border);
+    border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent) !important;
+    display: inline-flex; align-items: center; gap: 7px;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .nav-gh:hover { background: var(--accent-dim); border-color: var(--accent); }
+  .nav-gh::after { display: none !important; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: flex-end;
+    padding: 0 56px 80px;
+    z-index: 1;
+  }
+  .hero-ambient {
+    position: absolute;
+    width: 900px; height: 900px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(167,139,250,0.08) 0%, transparent 65%);
+    top: -300px; right: -200px;
+    pointer-events: none;
+    animation: ambientFloat 20s ease-in-out infinite;
+  }
+  @keyframes ambientFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-40px, 30px) scale(1.05); }
+  }
+  .hero-line {
+    position: absolute;
+    top: 120px; left: 56px;
+    width: 1px; height: 200px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: lineGrow 1.2s ease both;
+  }
+  @keyframes lineGrow { from { height: 0; } to { height: 200px; } }
+
+  .hero-content {
+    max-width: 900px;
+    position: relative;
+  }
+  .hero-status {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-bottom: 40px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent), 0 0 4px rgba(167,139,250,0.6);
+    animation: blink 2.5s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  .hero-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(3.2rem, 7.5vw, 6.5rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-desc {
+    margin-top: 32px;
+    font-size: 1.05rem;
+    color: var(--text-dim);
+    line-height: 1.8;
+    max-width: 580px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-stack {
+    margin-top: 36px;
+    display: flex; flex-wrap: wrap; gap: 8px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .chip {
+    padding: 6px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 0.02em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .chip:hover { border-color: var(--accent-border); color: var(--accent); }
+
+  .hero-actions {
+    margin-top: 48px;
+    display: flex; gap: 14px; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 30px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-gold {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-gold:hover {
+    box-shadow: 0 8px 32px rgba(167,139,250,0.35);
+    transform: translateY(-2px);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover {
+    border-color: var(--text-muted);
+    background: rgba(255,255,255,0.03);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative; z-index: 1;
+    padding: 100px 56px;
+  }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-heading {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    margin-bottom: 56px;
+  }
+  .section-heading em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0 56px;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg2); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .skill-card {
+    background: var(--bg2);
+    padding: 32px 28px;
+    transition: background 0.3s;
+    position: relative;
+  }
+  .skill-card:hover { background: var(--surface); }
+  .skill-card:hover .skill-idx { color: var(--accent); }
+  .skill-idx {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    transition: color 0.3s;
+  }
+  .skill-icon { font-size: 1.6rem; margin-bottom: 14px; }
+  .skill-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.2rem;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .skill-items {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  /* ── PROJECTS ── */
+  #proyectos { background: var(--bg); }
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .project-card {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: start;
+    gap: 32px;
+    padding: 36px 40px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .project-card:hover {
+    border-color: var(--accent-border);
+    transform: translateX(4px);
+  }
+  .project-card:hover::before { opacity: 1; }
+  .project-emoji {
+    font-size: 2.4rem;
+    line-height: 1;
+    padding-top: 4px;
+  }
+  .project-body { flex: 1; }
+  .project-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.35rem;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .project-desc {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    line-height: 1.75;
+    max-width: 600px;
+  }
+  .project-tags {
+    margin-top: 16px;
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .project-tag {
+    padding: 4px 12px;
+    background: var(--accent-dim);
+    border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .project-link {
+    align-self: center;
+  }
+  .project-link a {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-dim);
+    transition: all 0.3s;
+  }
+  .project-link a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .project-card.cta-card {
+    border-style: dashed;
+    border-color: var(--accent-border);
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 48px;
+  }
+  .project-card.cta-card::before { display: none; }
+  .cta-inner .project-emoji { margin-bottom: 16px; }
+  .cta-inner .project-title { color: var(--text-dim); }
+  .cta-inner .project-desc { max-width: 400px; margin: 0 auto; }
+
+  /* ── CONTACT ── */
+  #contacto { background: var(--bg2); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .contact-text {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    color: var(--white);
+    line-height: 1.35;
+  }
+  .contact-text em { font-style: italic; color: var(--accent); }
+  .contact-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-item:last-child { border-bottom: none; }
+  .contact-icon {
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .contact-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .contact-value {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .contact-value a {
+    color: var(--accent);
+    transition: opacity 0.2s;
+  }
+  .contact-value a:hover { opacity: 0.7; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px 56px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    border-top: 1px solid var(--border);
+    position: relative; z-index: 1;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── CURSOR GLOW ── */
+  .cursor-glow {
+    position: fixed;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(167,139,250,0.04) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    transform: translate(-50%, -50%);
+    transition: left 0.5s ease-out, top 0.5s ease-out;
+  }
+
+  /* ── MOBILE MENU ── */
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    cursor: pointer;
+    color: var(--text);
+    font-size: 1.1rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+    .project-card { grid-template-columns: 60px 1fr; }
+    .project-link { grid-column: 2; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    nav.scrolled { padding: 12px 24px; }
+    .nav-links { 
+      display: none;
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      background: rgba(8,8,10,0.95);
+      backdrop-filter: blur(24px);
+      flex-direction: column;
+      padding: 24px;
+      gap: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-links.open { display: flex; }
+    .nav-toggle { display: block; }
+    .hero { padding: 0 24px 60px; }
+    .hero-line { left: 24px; }
+    section { padding: 72px 24px; }
+    .divider { margin: 0 24px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .project-card { 
+      grid-template-columns: 1fr; 
+      gap: 16px;
+      padding: 28px 24px;
+    }
+    .project-emoji { font-size: 1.8rem; }
+    .project-link { justify-self: start; }
+    footer { padding: 32px 24px; }
+  }
+  @media (max-width: 480px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .hero-name { font-size: 2.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<nav id="nav">
+  <div class="nav-logo">MSR.dev</div>
+  <button class="nav-toggle" id="navToggle" aria-label="Menú">
+    <i class="fas fa-bars"></i>
+  </button>
+  <div class="nav-links" id="navLinks">
+    <a href="#skills">Skills</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#contacto">Contacto</a>
+    <a href="https://github.com/UISTALIN2773" target="_blank" class="nav-gh">
+      <i class="fab fa-github"></i> GitHub
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-ambient"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <div class="hero-status">
+      <span class="hero-dot"></span>
+      Disponible para proyectos
+    </div>
+    <h1 class="hero-name">Michael Stalin<br><em>Rafael Ramírez</em></h1>
+    <p class="hero-desc">
+      Desarrollador de software que disfruta construir soluciones reales. Experiencia en sistemas de escritorio, gestión empresarial, integración de APIs y desarrollo web. Actualmente profundizando en Videojuegos y Realidad Aumentada en SENATI, Lima.
+    </p>
+    <div class="hero-stack">
+      <span class="chip">Python</span>
+      <span class="chip">Java</span>
+      <span class="chip">PHP</span>
+      <span class="chip">Node.js</span>
+      <span class="chip">MySQL</span>
+      <span class="chip">REST APIs</span>
+      <span class="chip">Kivy / PyQt5</span>
+      <span class="chip">Angular</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#proyectos" class="btn btn-gold">Ver proyectos</a>
+      <a href="https://github.com/UISTALIN2773" target="_blank" class="btn btn-ghost">
+        <i class="fab fa-github"></i> GitHub
+      </a>
+      <a href="#contacto" class="btn btn-ghost">Contactarme</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Tecnologías</div>
+  <div class="section-heading">Lo que <em>domino</em></div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-idx">01</div>
+      <div class="skill-icon">🐍</div>
+      <div class="skill-name">Python</div>
+      <div class="skill-items">Desarrollo principal · Kivy · PyQt5 · CustomTkinter · automatizaciones · consumo de APIs</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-idx">02</div>
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">Desarrollo Web</div>
+      <div class="skill-items">HTML5 · CSS3 · JavaScript · PHP · Angular · Node.js · PDO / MySQLi</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-idx">03</div>
+      <div class="skill-icon">☕</div>
+      <div class="skill-name">Java</div>
+      <div class="skill-items">Aplicaciones de escritorio · sistemas empresariales · POO</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-idx">04</div>
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-name">Bases de Datos</div>
+      <div class="skill-items">MySQL · SQLite · diseño de esquemas · consultas optimizadas · CRUD</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-idx">05</div>
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">CRUD & Backend</div>
+      <div class="skill-items">REST APIs · validaciones · sesiones · autenticación · formularios</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-idx">06</div>
+      <div class="skill-icon">🔌</div>
+      <div class="skill-name">APIs & Integraciones</div>
+      <div class="skill-items">Consumo y desarrollo de REST APIs · integraciones con servicios externos</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-idx">07</div>
+      <div class="skill-icon">🎮</div>
+      <div class="skill-name">Videojuegos & AR</div>
+      <div class="skill-items">Desarrollo 2D/3D · Realidad Aumentada · motores gráficos (en formación)</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-idx">08</div>
+      <div class="skill-icon"><i class="fab fa-github" style="color: var(--accent);"></i></div>
+      <div class="skill-name">Git & GitHub</div>
+      <div class="skill-items">Control de versiones · Repositorios · CI/CD básico · Colaboración</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROYECTOS -->
+<section id="proyectos">
+  <div class="section-label">Portafolio</div>
+  <div class="section-heading">Proyectos <em>reales</em></div>
+  <div class="projects-list">
+
+    <div class="project-card reveal">
+      <div class="project-emoji">🚗</div>
+      <div class="project-body">
+        <div class="project-title">Sistema de Cochera Automatizada</div>
+        <div class="project-desc">
+          Solución de escritorio para simplificar la operación diaria de una cochera. Controla entrada/salida de vehículos, calcula tarifas por tiempo y genera reportes de ingresos.
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">CustomTkinter</span>
+          <span class="project-tag">MySQL</span>
+          <span class="project-tag">CRUD</span>
+          <span class="project-tag">Desktop</span>
+        </div>
+      </div>
+      <div class="project-link"></div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-emoji">🍽️</div>
+      <div class="project-body">
+        <div class="project-title">MichaelPOS-Lite</div>
+        <div class="project-desc">
+          Punto de venta profesional en Python/PySide6. Gestión de pedidos, turnos e inventario en tiempo real con arquitectura limpia y moderna.
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">PySide6</span>
+          <span class="project-tag">MySQL</span>
+          <span class="project-tag">Professional UI</span>
+        </div>
+      </div>
+      <div class="project-link">
+        <a href="https://github.com/UISTALIN2773/MichaelPOS-Lite" target="_blank">
+          <i class="fab fa-github"></i> Código
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-emoji">💊</div>
+      <div class="project-body">
+        <div class="project-title">PharmaTrack-System</div>
+        <div class="project-desc">
+          Gestión de productos farmacéuticos con seguimiento de stock y vencimientos. Módulo de ventas con historial de transacciones y reportes PDF.
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">MySQL</span>
+          <span class="project-tag">Inventory</span>
+          <span class="project-tag">PDF Reports</span>
+        </div>
+      </div>
+      <div class="project-link">
+        <a href="https://github.com/UISTALIN2773/PharmaTrack-System" target="_blank">
+          <i class="fab fa-github"></i> Código
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-emoji">🪟</div>
+      <div class="project-body">
+        <div class="project-title">Sistema de Pedidos y Optimización de Cortes — Vidriería</div>
+        <div class="project-desc">
+          Sistema vendido a una vidriería real por ~S/. 2,000. Gestión de pedidos, optimización de cortes, control de inventario y generación de facturas, boletas y guías de venta.
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">MySQL</span>
+          <span class="project-tag">Facturación</span>
+          <span class="project-tag">Optimización</span>
+          <span class="project-tag">Venta real</span>
+        </div>
+      </div>
+      <div class="project-link"></div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-emoji">👨‍🍳</div>
+      <div class="project-body">
+        <div class="project-title">SaborArte-Website</div>
+        <div class="project-desc">
+          Landing page premium para restaurante de alta cocina. Diseño responsivo con filtrado dinámico de menú y sistema de reservas.
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">HTML5</span>
+          <span class="project-tag">CSS3</span>
+          <span class="project-tag">JavaScript</span>
+          <span class="project-tag">Responsive</span>
+        </div>
+      </div>
+      <div class="project-link">
+        <a href="https://github.com/UISTALIN2773/SaborArte-Website" target="_blank">
+          <i class="fab fa-github"></i> Demo
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card cta-card reveal">
+      <div class="cta-inner">
+        <div class="project-emoji">🚀</div>
+        <div class="project-title">Próximo proyecto...</div>
+        <div class="project-desc">
+          ¿Tienes una idea en mente? Me tomo el tiempo para entender lo que necesitas antes de escribir una sola línea de código.
+        </div>
+        <div style="margin-top: 20px;">
+          <a href="#contacto" class="btn btn-ghost" style="font-size: 0.82rem;">Conversemos</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="section-label">Contacto</div>
+  <div class="contact-grid">
+    <div class="contact-text reveal">
+      Construyamos algo<br><em>juntos.</em></div>
+    <div class="contact-box reveal">
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-label">Correo</div>
+          <div class="contact-value">mistylred2250@hotmail.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="contact-label">Celular / WhatsApp</div>
+          <div class="contact-value">943 626 496 · 928 685 113</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fab fa-github"></i></div>
+        <div>
+          <div class="contact-label">GitHub</div>
+          <div class="contact-value"><a href="https://github.com/UISTALIN2773" target="_blank">github.com/UISTALIN2773</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Ubicación</div>
+          <div class="contact-value">Los Olivos, Lima, Perú</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Disponibilidad</div>
+          <div class="contact-value">Freelance inmediato · Empleo full/part-time</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Michael Stalin Rafael Ramírez · Los Olivos, Lima, Perú · Desarrollador de Software
+</footer>
+
+<script>
+  // Scroll reveal
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Nav shrink on scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile menu toggle
+  document.getElementById('navToggle').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  // Cursor glow
+  const glow = document.getElementById('cursorGlow');
+  document.addEventListener('mousemove', (e) => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  // Smooth nav link close on mobile
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
